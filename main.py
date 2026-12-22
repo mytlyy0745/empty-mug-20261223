@@ -7,6 +7,8 @@ TEXT = (
 
 
 def main():
+    assert 1 <= len(TEXT) <= 160, f"entry text length {len(TEXT)} outside 1-160"
+    assert TEXT.strip(), "entry text must not be only whitespace"
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     directory = os.path.dirname(output_path)
     if directory:
