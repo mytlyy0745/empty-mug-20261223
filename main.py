@@ -13,8 +13,12 @@ def main():
     directory = os.path.dirname(output_path)
     if directory:
         os.makedirs(directory, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as f:
+    # Write atomically via a temp file in the same directory, so a crash
+    # mid-write can never leave a truncated entry.txt behind.
+    tmp_path = output_path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         f.write(TEXT)
+    os.replace(tmp_path, output_path)
 
 
 if __name__ == "__main__":
